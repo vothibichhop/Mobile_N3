@@ -1,0 +1,8 @@
+
+- Bước 1: Clone project: git clone <link github>
+- Bước 2: Tạo branch riêng: git checkout -b feature-login
+- Bước 3: Code chức năng của mình
+Bước 4: Commit + push
+  - git add .
+  - git commit -m "Hoàn thành login"
+  - git push origin feature-login
