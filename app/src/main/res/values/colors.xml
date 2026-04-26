@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray_bg">#F5F5F5</color>
+    <color name="text_gray">#757575</color>
+    <color name="blue_primary">#2196F3</color>
+    <color name="status_delivering_bg">#E3F2FD</color>
+    <color name="status_delivering_text">#2196F3</color>
+    <color name="status_completed_bg">#E8F5E9</color>
+    <color name="status_completed_text">#4CAF50</color>
+    <color name="status_cancelled_bg">#FFEBEE</color>
+    <color name="status_cancelled_text">#F44336</color>
 </resources>

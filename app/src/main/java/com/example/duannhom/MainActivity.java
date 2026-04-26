@@ -82,7 +82,8 @@ public class MainActivity extends AppCompatActivity {
                     startActivity(intent);
                     return true;
                 } else if (id == R.id.menu_orders) {
-                    // Navigate to Orders
+                    Intent intent = new Intent(MainActivity.this, OrderHistoryActivity.class);
+                    startActivity(intent);
                     return true;
                 } else if (id == R.id.menu_account) {
                     // Navigate to Account

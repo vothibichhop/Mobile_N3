@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chi tiết đơn hàng"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="#EEEEEE" />
+
+        <!-- Order Info -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Thông tin đơn hàng"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <TableRow android:layout_marginBottom="4dp">
+                <TextView android:text="Mã đơn hàng:" android:textColor="@color/text_gray" />
+                <TextView android:id="@+id/tvDetailOrderId" android:layout_width="wrap_content" android:text="DH01234" android:textColor="@color/black" android:gravity="end" />
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="4dp">
+                <TextView android:text="Ngày đặt:" android:textColor="@color/text_gray" />
+                <TextView android:id="@+id/tvDetailDate" android:layout_width="wrap_content" android:text="04/02/2026  14:30" android:textColor="@color/black" android:gravity="end" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="Trạng thái:" android:textColor="@color/text_gray" />
+                <TextView android:id="@+id/tvDetailStatus" android:layout_width="wrap_content" android:text="Đang giao" android:textColor="@color/blue_primary" android:gravity="end" />
+            </TableRow>
+        </TableLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="#EEEEEE" />
+
+        <!-- Products -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sản phẩm đã mua"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llDetailProductList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="#EEEEEE" />
+
+        <!-- Delivery Address -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Địa chỉ giao hàng"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:stretchColumns="1">
+
+            <TableRow android:layout_marginBottom="4dp">
+                <TextView android:text="Địa chỉ:" android:textColor="@color/text_gray" android:layout_width="80dp" />
+                <TextView android:id="@+id/tvDetailAddress" android:text="15 Chế Lan Viên, TP Đà Nẵng" android:textColor="@color/black" android:gravity="end" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="SĐT:" android:textColor="@color/text_gray" />
+                <TextView android:id="@+id/tvDetailPhone" android:text="0394167718" android:textColor="@color/black" android:gravity="end" />
+            </TableRow>
+        </TableLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="#EEEEEE" />
+
+        <!-- Payment -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tổng thanh toán"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <TableRow android:layout_marginBottom="4dp">
+                <TextView android:text="Tạm tính:" android:textColor="@color/text_gray" />
+                <TextView android:id="@+id/tvDetailSubtotal" android:text="199,000đ" android:textColor="@color/black" android:gravity="end" />
+            </TableRow>
+
+            <TableRow android:layout_marginBottom="4dp">
+                <TextView android:text="Phí vận chuyển:" android:textColor="@color/text_gray" />
+                <TextView android:text="0đ" android:textColor="@color/black" android:gravity="end" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="Tổng cộng:" android:textColor="@color/black" android:textStyle="bold" />
+                <TextView android:id="@+id/tvDetailTotal" android:text="199,000đ" android:textColor="@color/black" android:textStyle="bold" android:gravity="end" />
+            </TableRow>
+        </TableLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="#EEEEEE" />
+
+        <!-- Status Timeline -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trạng thái đơn hàng"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llDetailTimeline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
