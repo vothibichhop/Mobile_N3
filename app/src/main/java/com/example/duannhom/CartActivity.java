@@ -65,20 +65,24 @@ public class CartActivity extends AppCompatActivity {
     }
 
     private void fetchCartFromServer() {
-        apiService.getCartDetails(cartId).enqueue(new Callback<List<CartItem>>() {
+        apiService.getCartDetails(cartId).enqueue(new Callback<Cart>() {
             @Override
-            public void onResponse(Call<List<CartItem>> call, Response<List<CartItem>> response) {
+            public void onResponse(Call<Cart> call, Response<Cart> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     cartItems.clear();
-                    cartItems.addAll(response.body());
+                    if (response.body().items != null) {
+                        cartItems.addAll(response.body().items);
+                    }
                     adapter.notifyDataSetChanged();
+                    updateUI();
+                } else {
                     updateUI();
                 }
             }
 
             @Override
-            public void onFailure(Call<List<CartItem>> call, Throwable t) {
-                Toast.makeText(CartActivity.this, "Không thể tải giỏ hàng từ máy chủ", Toast.LENGTH_SHORT).show();
+            public void onFailure(Call<Cart> call, Throwable t) {
+                Toast.makeText(CartActivity.this, "Không thể tải giỏ hàng", Toast.LENGTH_SHORT).show();
                 updateUI();
             }
         });

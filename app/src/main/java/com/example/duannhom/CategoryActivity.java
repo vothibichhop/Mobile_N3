@@ -2,6 +2,7 @@ package com.example.duannhom;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -34,24 +35,25 @@ public class CategoryActivity extends AppCompatActivity {
         tvBannerDesc = findViewById(R.id.tvBannerDesc);
         tvBannerProductName = findViewById(R.id.tvBannerProductName);
         tvCartBadge = findViewById(R.id.tvCartBadgeCategory);
+        View btnCart = findViewById(R.id.btnCartCategory);
+        View btnSearch = findViewById(R.id.btnSearchCategory); // Đã sửa ID ở đây
 
-        // Ánh xạ nút mũi tên chuyển trang (Fix lỗi null mã danh mục)
-        ImageView ivNext = findViewById(R.id.ivNextPage);
+        // 2. Xử lý click Giỏ hàng
+        if (btnCart != null) {
+            btnCart.setOnClickListener(v -> startActivity(new Intent(this, CartActivity.class)));
+        }
 
-        // 2. Thiết lập RecyclerView
+        // 2.1 Xử lý click Tìm kiếm
+        if (btnSearch != null) {
+            btnSearch.setOnClickListener(v -> startActivity(new Intent(this, SearchActivity.class)));
+        }
+
+        // 3. Thiết lập RecyclerView
         categoryList = new ArrayList<>();
         adapter = new CategoryAdapter(categoryList);
         rvCategories.setLayoutManager(new LinearLayoutManager(this));
+        rvCategories.setHasFixedSize(true);
         rvCategories.setAdapter(adapter);
-
-        // 3. Xử lý sự kiện Click chuyển trang (Mũi tên mặc định cho DM01)
-        if (ivNext != null) {
-            ivNext.setOnClickListener(v -> {
-                Intent intent = new Intent(CategoryActivity.this, CategoryDetailActivity.class);
-                intent.putExtra("MA_DANH_MUC", "DM01"); // Mặc định chuyển đến danh mục đầu tiên
-                startActivity(intent);
-            });
-        }
 
         // 4. Xử lý Bottom Navigation
         BottomNavigationView bottomNav = findViewById(R.id.bottomNavCategory);
@@ -69,28 +71,15 @@ public class CategoryActivity extends AppCompatActivity {
             });
         }
 
-        // 5. Lấy dữ liệu từ API
+        // 5. Lấy dữ liệu
         fetchCategories();
         fetchBannerData();
-        updateCartBadge();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        updateCartBadge(); // Cập nhật lại số lượng giỏ hàng khi quay về
-    }
-
-    private void updateCartBadge() {
-        if (tvCartBadge != null) {
-            int count = CartManager.getInstance().getCartCount();
-            if (count > 0) {
-                tvCartBadge.setVisibility(View.VISIBLE);
-                tvCartBadge.setText(String.valueOf(count));
-            } else {
-                tvCartBadge.setVisibility(View.GONE);
-            }
-        }
+        CartManager.getInstance().updateBadgeFromServer(this, tvCartBadge);
     }
 
     private void fetchBannerData() {
@@ -103,10 +92,7 @@ public class CategoryActivity extends AppCompatActivity {
                     if (tvBannerProductName != null) tvBannerProductName.setText(banner.productName);
                     if (tvBannerDesc != null) tvBannerDesc.setText(banner.description);
                     if (ivBannerProduct != null && banner.imageUrl != null) {
-                        Glide.with(CategoryActivity.this)
-                                .load(banner.imageUrl)
-                                .placeholder(R.drawable.thtruemilk)
-                                .into(ivBannerProduct);
+                        Glide.with(CategoryActivity.this).load(banner.imageUrl).into(ivBannerProduct);
                     }
                 }
             }
@@ -125,25 +111,29 @@ public class CategoryActivity extends AppCompatActivity {
                     categoryList.addAll(response.body());
                     adapter.notifyDataSetChanged();
                 } else {
-                    loadDummyData();
+                    Log.e("API_ERROR", "Lỗi tải danh mục: " + response.code());
+                    loadDummyDataIfEmpty();
                 }
             }
+
             @Override
             public void onFailure(Call<List<Category>> call, Throwable t) {
-                loadDummyData();
+                Log.e("API_FAILURE", "Lỗi kết nối: " + t.getMessage());
+                loadDummyDataIfEmpty();
             }
         });
     }
 
-    private void loadDummyData() {
-        categoryList.clear();
-        categoryList.add(new Category("DM01", "Sữa bột trẻ em", 20));
-        categoryList.add(new Category("DM02", "Bột ăn dặm", 25));
-        categoryList.add(new Category("DM03", "Sữa bột người lớn", 24));
-        categoryList.add(new Category("DM04", "Sữa chua ăn", 50));
-        categoryList.add(new Category("DM05", "Sữa tươi nguyên chất", 50));
-        categoryList.add(new Category("DM06", "Sữa đặc nguyên chất", 40));
-        categoryList.add(new Category("DM07", "Sữa thực vật", 30));
-        adapter.notifyDataSetChanged();
+    private void loadDummyDataIfEmpty() {
+        if (categoryList.isEmpty()) {
+            categoryList.add(new Category("DM01", "Sữa bột trẻ em", 20));
+            categoryList.add(new Category("DM02", "Bột ăn dặm", 25));
+            categoryList.add(new Category("DM03", "Sữa bột người lớn", 24));
+            categoryList.add(new Category("DM04", "Sữa chua ăn", 50));
+            categoryList.add(new Category("DM05", "Sữa tươi nguyên chất", 50));
+            categoryList.add(new Category("DM06", "Sữa đặc nguyên chất", 40));
+            categoryList.add(new Category("DM07", "Sữa thực vật", 30));
+            adapter.notifyDataSetChanged();
+        }
     }
 }

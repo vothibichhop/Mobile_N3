@@ -33,8 +33,6 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         this.context = context;
         this.list = list;
         this.listener = listener;
-        
-        // Lấy cart_id thật từ SharedPreferences
         SharedPreferences prefs = context.getSharedPreferences("CartPrefs", Context.MODE_PRIVATE);
         this.cartId = prefs.getString("cart_id", null);
     }
@@ -92,7 +90,8 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         if (cartId == null) return;
         
         ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
-        apiService.updateCartItemQuantity(cartId, item.productId, item).enqueue(new Callback<Void>() {
+        // Dùng item.id (ID của chi tiết giỏ hàng) thay vì productId
+        apiService.updateCartItemQuantity(cartId, item.id, item).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (!response.isSuccessful()) {
@@ -122,7 +121,9 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
             if (cartId != null) {
                 CartItem itemToRemove = list.get(position);
                 ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
-                apiService.deleteCartItem(cartId, itemToRemove.productId).enqueue(new Callback<Void>() {
+                
+                // QUAN TRỌNG: Dùng itemToRemove.id để xóa đúng bản ghi trên server
+                apiService.deleteCartItem(cartId, itemToRemove.id).enqueue(new Callback<Void>() {
                     @Override
                     public void onResponse(Call<Void> call, Response<Void> response) {
                         if (response.isSuccessful()) {
@@ -130,6 +131,8 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
                             notifyItemRemoved(position);
                             notifyItemRangeChanged(position, list.size());
                             updateTotal();
+                        } else {
+                            Toast.makeText(context, "Lỗi: " + response.code(), Toast.LENGTH_SHORT).show();
                         }
                     }
                     @Override

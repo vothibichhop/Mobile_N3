@@ -32,7 +32,7 @@
             android:text="Sữa bột trẻ em"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
-            android:fontFamily="serif"/> <!-- Đã sửa Serif thành serif -->
+            android:fontFamily="serif"/>
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -51,10 +51,15 @@
                 android:focusable="true"
                 app:tint="#ADD8E6" />
 
+            <!-- THÊM ID btnCartDetail CHO FRAME LAYOUT -->
             <FrameLayout
+                android:id="@+id/btnCartDetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp">
+                android:layout_marginLeft="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless">
 
                 <ImageView
                     android:layout_width="28dp"
@@ -62,12 +67,16 @@
                     android:src="@drawable/ic_cart"
                     app:tint="#FFFFFF" />
 
+                <!-- THÊM ID tvCartBadgeDetail CHO CON SỐ -->
                 <TextView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
+                    android:id="@+id/tvCartBadgeDetail"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="top|end"
+                    android:layout_marginTop="-4dp"
+                    android:layout_marginEnd="-4dp"
                     android:gravity="center"
-                    android:text="3"
+                    android:text="0"
                     android:textColor="#FF0000"
                     android:textSize="10sp"
                     android:textStyle="bold"
@@ -87,7 +96,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- ĐÃ THÊM ID tvDescription ĐỂ FIX LỖI JAVA -->
             <TextView
                 android:id="@+id/tvDescription"
                 android:layout_width="match_parent"

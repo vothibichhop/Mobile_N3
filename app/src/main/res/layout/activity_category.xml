@@ -30,16 +30,26 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <!-- THÊM ID btnSearchCategory Ở ĐÂY -->
             <ImageView
+                android:id="@+id/btnSearchCategory"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_search"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#5C4A9C" />
 
             <FrameLayout
+                android:id="@+id/btnCartCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp">
+                android:layout_marginStart="20dp"
+                android:padding="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless">
 
                 <ImageView
                     android:layout_width="32dp"
@@ -56,7 +66,7 @@
                     android:layout_marginEnd="-4dp"
                     android:fontFamily="serif"
                     android:gravity="center"
-                    android:text="3"
+                    android:text="0"
                     android:textColor="#FF0000"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -113,22 +123,6 @@
                     app:tint="#4CAF50"
                     android:padding="1dp"/>
 
-                <TextView
-                    android:id="@+id/tvNewBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:background="@drawable/bg_badge_new"
-                    android:fontFamily="serif"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="4dp"
-                    android:rotation="15"
-                    android:text="New"
-                    android:textColor="#000000"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
                 <RelativeLayout
                     android:id="@+id/containerImage"
                     android:layout_width="100dp"
@@ -167,8 +161,6 @@
                     android:layout_height="45dp"
                     android:layout_alignParentEnd="true"
                     android:layout_alignParentBottom="true"
-                    android:clickable="true"
-                    android:focusable="true"
                     android:src="@drawable/ic_arrow_forward"
                     app:tint="#000000" />
             </RelativeLayout>

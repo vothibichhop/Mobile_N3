@@ -5,156 +5,134 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <!-- Header -->
+    <!-- Blue Header Banner -->
+    <RelativeLayout
+        android:id="@+id/rlSearchHeader"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="#2196F3">
+
+        <ImageView
+            android:id="@+id/ivLogoSearch"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="8dp"
+            android:background="#FFFFFF"
+            android:padding="4dp"
+            android:src="@drawable/logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="serif"
+            android:text="Tinh túy từ thiên nhiên - nuôi dưỡng mỗi ngày"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="italic|bold" />
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginBottom="4dp"
+            android:src="@drawable/ic_leaf"
+            app:tint="#4CAF50" />
+    </RelativeLayout>
+
+    <!-- Search Input Section -->
     <LinearLayout
-        android:id="@+id/llHeader"
+        android:id="@+id/llSearchBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_below="@id/rlSearchHeader"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp">
 
-        <!-- Banner -->
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:background="#4A90E2"
-            android:padding="12dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_search"
+            app:tint="#5C4A9C" />
 
-            <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentTop="true"
-                android:background="@android:color/white"
-                android:padding="4dp"
-                android:src="@drawable/logo" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_centerHorizontal="true"
-                android:text="Tinh túy từ thiên nhiên - nuôi dưỡng mỗi ngày"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="italic" />
-
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentStart="true"
-                android:src="@android:drawable/ic_menu_gallery"
-                android:tint="#8BC34A" />
-        </RelativeLayout>
-
-        <!-- Search Input Section -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        <EditText
+            android:id="@+id/etSearchDetail"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:background="@android:color/transparent"
+            android:hint="Tìm kiếm"
+            android:textColor="#5C4A9C"
+            android:textColorHint="#999999"
+            android:textSize="16sp" />
 
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_search"
-                app:tint="#5C4A9C" />
-
-            <EditText
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:background="@android:color/transparent"
-                android:hint="Tìm kiếm"
-                android:textColor="#5C4A9C"
-                android:textSize="16sp" />
-
-            <ImageView
-                android:id="@+id/btnCloseSearch"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_close_clear_cancel"
-                android:clickable="true"
-                android:focusable="true"
-                app:tint="#5C4A9C" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginHorizontal="16dp"
-            android:background="#5C4A9C" />
-
-        <!-- Suggestions List -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <TextView
-                android:id="@+id/tvSuaBotTreEm"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Sữa bột trẻ em"
-                android:textColor="#5C4A9C"
-                android:textSize="14sp"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Sữa chua ăn"
-                android:textColor="#5C4A9C"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Sữa thực vật"
-                android:textColor="#5C4A9C"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Sữa tươi nguyên chất"
-                android:textColor="#5C4A9C"
-                android:textSize="14sp" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="16dp"
-                android:background="#DDDDDD" />
-        </LinearLayout>
+        <ImageView
+            android:id="@+id/btnClearSearch"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="#5C4A9C" />
     </LinearLayout>
+
+    <View
+        android:id="@+id/dividerSearch"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/llSearchBox"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="4dp"
+        android:background="#5C4A9C" />
+
+    <!-- Suggestions Section -->
+    <LinearLayout
+        android:id="@+id/llSuggestions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/dividerSearch"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:paddingTop="16dp">
+        <!-- Java sẽ thêm các TextView gợi ý vào đây -->
+    </LinearLayout>
+
+    <View
+        android:id="@+id/dividerSuggestions"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/llSuggestions"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="20dp"
+        android:background="#CCCCCC" />
 
     <!-- Recommend Section -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/llHeader"
-        android:paddingHorizontal="16dp">
+        android:layout_below="@id/dividerSuggestions"
+        android:layout_marginTop="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingVertical="8dp">
+                android:paddingVertical="12dp">
 
                 <ImageView
                     android:layout_width="20dp"
@@ -165,78 +143,20 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="12dp"
                     android:text="Dành cho bạn"
                     android:textColor="#5C4A9C"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Recommended Items -->
+            <!-- Vùng chứa danh sách sản phẩm thật từ API -->
             <LinearLayout
+                android:id="@+id/llRecommendedList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/th" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="Sữa tươi tiệt trùng"
-                    android:textColor="#5C4A9C"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/img" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="Sữa chua ăn"
-                    android:textColor="#5C4A9C"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/th" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="Sữa thực vật"
-                    android:textColor="#5C4A9C"
-                    android:textSize="14sp" />
+                android:orientation="vertical">
+                <!-- Các item sẽ được thêm vào đây bằng code Java -->
             </LinearLayout>
 
         </LinearLayout>
