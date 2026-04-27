@@ -58,4 +58,8 @@ public interface ApiService {
     // API QUẢNG CÁO
     @GET("api/banner-quang-cao")
     Call<List<Banner>> getPromoBanners();
+
+    // API LỊCH SỬ ĐƠN HÀNG
+    @GET("api/lich-su-don-hang")
+    Call<List<OrderResponse>> getOrderHistory();
 }

@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         tvSuccessMessage = findViewById(R.id.tvSuccessMessage);
-        tvCartBadge = findViewById(R.id.tvCartBadge); // Ánh xạ biểu tượng số lượng giỏ hàng
+        tvCartBadge = findViewById(R.id.tvCartBadge); 
         rvProduct = findViewById(R.id.rvProduct);
         EditText etSearchMain = findViewById(R.id.etSearchMain);
         ImageView imgCartMain = findViewById(R.id.imgCartMain);
@@ -47,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
         rvProduct.setAdapter(productAdapter);
 
         fetchProducts();
-        updateCartBadge(); // Cập nhật số lượng giỏ hàng khi mở app
+        updateCartBadge(); 
 
         etSearchMain.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SearchActivity.class)));
         imgCartMain.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, CartActivity.class)));
@@ -60,6 +60,9 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.menu_category) {
                 startActivity(new Intent(MainActivity.this, CategoryActivity.class));
                 return true;
+            } else if (id == R.id.menu_orders) {
+                startActivity(new Intent(MainActivity.this, OrderHistoryActivity.class));
+                return true;
             }
             return false;
         });
@@ -69,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         handleIntent(getIntent());
-        updateCartBadge(); // Cập nhật lại số lượng giỏ hàng khi quay về trang chủ
+        updateCartBadge();
     }
 
     private void updateCartBadge() {

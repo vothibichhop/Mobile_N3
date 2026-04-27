@@ -9,8 +9,9 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class RetrofitClient {
     private static Retrofit retrofit = null;
     
-    // Đã cập nhật Port từ 8000 sang 8001 và dùng IP 10.0.3.2 cho Genymotion
-    private static final String BASE_URL = "http://10.0.3.2:8000/";
+    // 10.0.2.2 là địa chỉ IP đặc biệt để máy ảo Android truy cập localhost của máy tính (Django)
+    // Nếu bạn dùng máy thật, hãy thay bằng địa chỉ IP WiFi của máy tính (ví dụ: 192.168.1.5)
+    private static final String BASE_URL = "http://10.0.2.2:8000/";
 
     public static Retrofit getClient() {
         if (retrofit == null) {
@@ -22,7 +23,7 @@ public class RetrofitClient {
                     .addInterceptor(chain -> {
                         Request original = chain.request();
                         Request request = original.newBuilder()
-                                .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+                                .header("User-Agent", "Android-App")
                                 .header("Accept", "application/json")
                                 .method(original.method(), original.body())
                                 .build();
