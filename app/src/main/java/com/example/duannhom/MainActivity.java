@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
         cartId = prefs.getString("cart_id", null);
 
         tvSuccessMessage = findViewById(R.id.tvSuccessMessage);
-        tvCartBadge = findViewById(R.id.tvCartBadge);
+        tvCartBadge = findViewById(R.id.tvCartBadge); 
         rvProduct = findViewById(R.id.rvProduct);
         EditText etSearchMain = findViewById(R.id.etSearchMain);
         ImageView imgCartMain = findViewById(R.id.imgCartMain);
@@ -66,6 +66,14 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.menu_category) {
                 startActivity(new Intent(MainActivity.this, CategoryActivity.class));
                 return true;
+            } else if (id == R.id.menu_orders) {
+                // Nhận từ code mới trên git
+                try {
+                    startActivity(new Intent(MainActivity.this, OrderHistoryActivity.class));
+                } catch (Exception e) {
+                    // Nếu chưa có file này thì bỏ qua
+                }
+                return true;
             }
             return false;
         });
@@ -76,10 +84,9 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         handleIntent(getIntent());
         
-        // Luôn lấy lại cartId mới nhất (đề phòng vừa được tạo ở màn hình chi tiết)
+        // Lấy lại mã giỏ hàng và cập nhật số lượng từ Server
         SharedPreferences prefs = getSharedPreferences("CartPrefs", MODE_PRIVATE);
         cartId = prefs.getString("cart_id", null);
-        
         updateCartBadgeFromServer();
     }
 
@@ -102,11 +109,8 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
             }
-
             @Override
-            public void onFailure(Call<Cart> call, Throwable t) {
-                // Nếu lỗi mạng, có thể ẩn badge hoặc giữ nguyên
-            }
+            public void onFailure(Call<Cart> call, Throwable t) {}
         });
     }
 
